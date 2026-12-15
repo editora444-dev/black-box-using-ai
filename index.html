@@ -184,8 +184,11 @@ nav button[aria-current="page"]{color:var(--amber);background:rgba(255,138,31,.1
 var $=function(i){return document.getElementById(i)};
 var S={contacts:[],incidents:[],settings:{thr:4,secs:30,theme:"auto"}};
 function load(){try{var r=localStorage.getItem("bbai");if(r){var o=JSON.parse(r);S.contacts=o.contacts||[];S.incidents=o.incidents||[];Object.assign(S.settings,o.settings||{})}}catch(e){}}
-function save(){try{localStorage.setItem("bbai",JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem("bbai",JSON.stringify(S))}catch(e){}try{sync()}catch(e){}}
 load();
+var NB=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?Capacitor.Plugins.BlackBox:null;
+function cfg(){return{contacts:S.contacts,thr:S.settings.thr,secs:S.settings.secs}}
+function sync(){if(NB){try{NB.configure(cfg()).catch(function(){})}catch(e){}}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 /* tabs */
@@ -202,7 +205,7 @@ function onMotion(e){
  g=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z)/9.81;
  var r=e.rotationRate;rot=r?Math.sqrt((r.alpha||0)*(r.alpha||0)+(r.beta||0)*(r.beta||0)+(r.gamma||0)*(r.gamma||0)):0;
  push(g);
- if(on&&!active&&g>=S.settings.thr&&now()-lastTrig>5000){
+ if(on&&!NB&&!active&&g>=S.settings.thr&&now()-lastTrig>5000){
   var moving=speed==null||speed>=5;
   if(moving||g>=S.settings.thr*1.6)trigger(g,false)}
 }
@@ -219,11 +222,11 @@ function start(){
  if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
   DeviceMotionEvent.requestPermission().then(function(r){if(r==="granted")go();else $("sensNote").textContent="Motion access was denied. Allow it in your browser settings and try again."}).catch(function(){$("sensNote").textContent="Motion access failed. Try again."})
  }else go()}
-function stop(){window.removeEventListener("devicemotion",onMotion);if(watchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);watchId=null;on=false;ui();$("sensNote").textContent="Monitoring is off."}
+function stop(){if(NB){try{NB.stop()}catch(e){}}window.removeEventListener("devicemotion",onMotion);if(watchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);watchId=null;on=false;ui();$("sensNote").textContent="Monitoring is off."}
 function ui(){$("tog").textContent=on?"Stop monitoring":"Start monitoring";$("tog").className=on?"red":"ok";
  $("rec").classList.toggle("on",on);$("recT").textContent=on?"Recording":"Not recording"}
-$("tog").onclick=function(){on?stop():start()};
-$("sim").onclick=function(){trigger(6.2,true)};
+$("tog").onclick=function(){if(on){stop();return}if(NB){NB.start(cfg()).then(function(r){start();if(r&&!r.sms){$("sensNote").textContent="Monitoring is ON, but SMS permission is missing, so alerts cannot be sent. Open Settings > Apps > Black Box AI > Permissions and allow SMS."}}).catch(function(e){$("sensNote").textContent="Could not start: "+((e&&e.message)||e)})}else start()};
+$("sim").onclick=function(){if(NB){NB.simulate(cfg()).catch(function(){$("sensNote").textContent="Allow SMS and location permissions to run the test."})}else trigger(6.2,true)};
 
 /* chart */
 var cv=$("cv"),cx=cv.getContext("2d");
@@ -263,7 +266,7 @@ function finish(status){
  try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
  var inc=pending;inc.id=inc.time;inc.status=status;S.incidents.unshift(inc);save();active=false;pending=null;lastTrig=now();
  showLast(inc);renderHis()}
-$("safe").onclick=function(){finish("safe")};
+$("safe").onclick=function(){if(NB)NB.cancel();else finish("safe")};
 $("now").onclick=function(){finish("sent")};
 
 /* message */
@@ -272,6 +275,7 @@ function msgFor(i){var t=new Date(i.time).toLocaleString();
  return "EMERGENCY: Black Box AI detected a possible accident"+(i.sim?" (TEST)":"")+".\nTime: "+t+"\nLocation: "+loc+"\nSpeed before impact: "+i.speed+" km/h\nImpact: "+i.peak.toFixed(1)+" G\nPlease call me or send help."}
 function showLast(i){$("lastCard").style.display="block";var b=$("lastBox");
  if(i.status==="safe"){b.innerHTML='<p><span class="tag safe">Marked safe</span> No alert was prepared. The event was saved to the log.</p>';return}
+ if(NB&&i.native){b.innerHTML='<p><span class="tag sent">Alert sent</span> '+(i.sim?"Test run. ":"")+'SMS sent automatically to '+S.contacts.length+' contact(s).</p><div class="msg">'+esc(msgFor(i))+'</div>';return}
  var m=msgFor(i),h='<p><span class="tag sent">Alert ready</span> '+(i.sim?"Test run. ":"")+'</p><div class="msg">'+esc(m)+'</div>';
  if(!S.contacts.length)h+='<p class="note">No contacts saved yet. Add one in Contacts to send this message.</p>';
  S.contacts.forEach(function(c){h+='<a class="btn" href="sms:'+encodeURIComponent(c.phone)+'?body='+encodeURIComponent(m)+'">Send SMS to '+esc(c.name)+'</a>'});
@@ -309,6 +313,14 @@ $("secs").value=S.settings.secs;$("secs").onchange=function(){S.settings.secs=+$
 $("thm").value=S.settings.theme;$("thm").onchange=function(){S.settings.theme=$("thm").value;applyTheme();save()};
 applyTheme();
 if(S.incidents.length)showLast(S.incidents[0]);
+if(NB){
+ $("now").style.display="none";
+ function pull(){NB.getIncidents().then(function(r){var it=r.items||[];it.forEach(function(x){S.incidents.unshift(x)});if(it.length){save();renderHis();showLast(it[it.length-1])}if(r.running&&!on)start()}).catch(function(){})}
+ NB.addListener("tick",function(e){$("ovN").textContent=e.left;$("ov").classList.add("show")});
+ NB.addListener("result",function(){$("ov").classList.remove("show");pull()});
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
+ pull();
+}
 renderCon();renderHis();
 })();
 </script>
