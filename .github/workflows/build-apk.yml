@@ -18,12 +18,789 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir -p www
-          if [ -f index.html ]; then cp -f index.html www/index.html; fi
+          cat > www/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>Black Box AI</title>
+          <meta name="claude:search" content="Black Box AI is a phone-first crash detection app. It watches motion sensors and GPS, shows a live G-force trace like a flight recorder, runs an Are you OK countdown after an impact, prepares an emergency SMS for saved contacts and keeps an incident log. Also known as accident detector or car crash alert.">
+          <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+          <style>
+          :root{--bg:#eef1f4;--panel:#fff;--ink:#14202b;--mute:#5d6b78;--line:#d5dce3;--red:#d3322a;--amber:#e9a60f;--ok:#1f8a5b;--trace:#14202b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+          @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--panel:#18222c;--ink:#e8eef3;--mute:#93a2b0;--line:#2b3946;--red:#ff5a4f;--amber:#f5b82e;--ok:#3ecf8e;--trace:#f5b82e}}
+          :root[data-theme="dark"]{--bg:#0f161d;--panel:#18222c;--ink:#e8eef3;--mute:#93a2b0;--line:#2b3946;--red:#ff5a4f;--amber:#f5b82e;--ok:#3ecf8e;--trace:#f5b82e}
+          html{scroll-padding-top:env(safe-area-inset-top,0px)}
+          *{box-sizing:border-box}
+          body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif;min-height:100vh}
+          main{max-width:560px;margin:0 auto;padding:16px 16px 96px}
+          h1{font:700 22px/1.2 "Arial Narrow","Roboto Condensed",Impact,sans-serif;letter-spacing:.02em;margin:0}
+          h2{font-size:17px;margin:0 0 10px}
+          header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+          .rec{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+          .dot{width:12px;height:12px;border-radius:50%;background:var(--mute)}
+          .on .dot{background:var(--red);animation:blink 1.2s infinite}
+          @keyframes blink{50%{opacity:.25}}
+          @media (prefers-reduced-motion:reduce){.on .dot{animation:none}}
+          .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+          canvas{width:100%;height:150px;display:block;border-radius:8px;background:var(--bg)}
+          .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+          .stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+          .stat span{font-size:13px;color:var(--mute)}
+          button,input,select{font:inherit;color:inherit}
+          button{border:0;border-radius:10px;padding:12px 16px;font-weight:700;background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+          button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+          button.red{background:var(--red);color:#fff}
+          button.ok{background:var(--ok);color:#fff}
+          button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+          .row{display:flex;gap:8px;flex-wrap:wrap}
+          .row>*{flex:1}
+          input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+          label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+          .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+          .item:first-of-type{border-top:0}
+          .item small{color:var(--mute);display:block}
+          .item .row{flex:0 0 auto}
+          .item button{padding:8px 12px;min-height:38px}
+          .tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+          .tag.sent{color:var(--red);border-color:var(--red)}
+          .tag.safe{color:var(--ok);border-color:var(--ok)}
+          nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+          nav button{flex:1;background:none;color:var(--mute);border-radius:0;padding:14px 4px;font-size:14px}
+          nav button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+          .view{display:none}.view.show{display:block}
+          .empty{color:var(--mute);padding:8px 0}
+          #ov{position:fixed;inset:0;background:var(--red);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:50}
+          #ov.show{display:flex}
+          #ov .n{font:700 120px/1 "Arial Narrow",Impact,sans-serif;font-variant-numeric:tabular-nums}
+          #ov h2{font-size:30px}
+          #ov button{font-size:20px;padding:16px 28px;margin:8px;background:#fff;color:#8c1a14}
+          #ov button.sec{background:transparent;color:#fff;border-color:#fff}
+          .msg{white-space:pre-wrap;font-size:14px;background:var(--bg);border-radius:8px;padding:10px;margin:8px 0}
+          a.btn{display:block;text-align:center;text-decoration:none;background:var(--red);color:#fff;padding:12px;border-radius:10px;font-weight:700;margin-top:8px}
+          .note{font-size:13px;color:var(--mute)}
+          </style>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+          <style>
+          :root{--bg:#eef1f5;--panel:rgba(255,255,255,.82);--ink:#101722;--mute:#5b6876;--line:rgba(16,23,34,.1);--red:#e0352b;--amber:#f07a0a;--ok:#0f9d73;--trace:#e8640c}
+          @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080b10;--panel:rgba(22,28,38,.72);--ink:#eef3f8;--mute:#8b99a8;--line:rgba(255,255,255,.09);--red:#ff4338;--amber:#ff8a1f;--ok:#2de2b0;--trace:#ff8a3d}}
+          :root[data-theme="dark"]{--bg:#080b10;--panel:rgba(22,28,38,.72);--ink:#eef3f8;--mute:#8b99a8;--line:rgba(255,255,255,.09);--red:#ff4338;--amber:#ff8a1f;--ok:#2de2b0;--trace:#ff8a3d}
+          body{background:radial-gradient(900px 520px at 50% -8%,rgba(255,106,26,.2),transparent 60%),radial-gradient(600px 420px at 100% 100%,rgba(45,226,176,.1),transparent 60%),var(--bg);background-attachment:fixed}
+          body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 70%);opacity:.6}
+          main{position:relative;padding-bottom:120px}
+          h1,h2,.stat b,#ov .n,#ov h2{font-family:"Chakra Petch","Arial Narrow",sans-serif}
+          h1{display:flex;align-items:center;gap:10px;font-size:24px}
+          .logo{width:34px;height:34px;filter:drop-shadow(0 4px 12px rgba(255,106,26,.55))}
+          .rec{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+          .on .dot{box-shadow:0 0 0 4px rgba(255,67,56,.2),0 0 14px var(--red)}
+          .card{background:var(--panel);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
+          .hero{position:relative;width:250px;height:250px;margin:4px auto 6px;display:grid;place-items:center}
+          .hero svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(135deg)}
+          .trk,.arcc{fill:none;stroke-width:11;stroke-linecap:round}
+          .trk{stroke:var(--line)}
+          .arcc{stroke:url(#gg);filter:drop-shadow(0 0 7px rgba(255,138,31,.75));transition:stroke-dasharray .12s linear}
+          .hero .rd{position:relative;text-align:center}
+          .hero .rd b{display:block;font-size:60px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(255,138,31,.55)}
+          .hero .rd span{color:var(--mute);font-size:13px}
+          .pulse{position:absolute;inset:26px;border-radius:50%;border:1px solid var(--amber);opacity:0;display:none}
+          .pulse::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--amber);opacity:0}
+          main:has(.rec.on) .pulse{display:block;animation:ping 2.6s ease-out infinite}
+          main:has(.rec.on) .pulse::after{animation:ping 2.6s ease-out 1.3s infinite}
+          @keyframes ping{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.3);opacity:0}}
+          @media (prefers-reduced-motion:reduce){main:has(.rec.on) .pulse,main:has(.rec.on) .pulse::after{animation:none}}
+          canvas{height:130px;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:14px}
+          .grid{grid-template-columns:repeat(3,1fr);gap:10px}
+          .stat{text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:rgba(127,127,127,.07)}
+          .stat b{font-size:22px;font-weight:700}
+          button{background:linear-gradient(135deg,var(--amber),var(--red));color:#fff;border-radius:14px;box-shadow:0 8px 22px -8px var(--red);transition:transform .12s}
+          button:active{transform:scale(.97)}
+          button.sec{background:rgba(127,127,127,.08);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+          button.ok{background:linear-gradient(135deg,#2de2b0,#12a37f);color:#032a20;box-shadow:0 8px 22px -8px #2de2b0}
+          button.red{background:linear-gradient(135deg,#ff6a5f,var(--red));color:#fff}
+          input,select{border-radius:12px;background:rgba(127,127,127,.08)}
+          input[type=range]{accent-color:var(--amber);padding:0}
+          .tag{font-weight:700}
+          .tag.sent{background:rgba(255,67,56,.12)}.tag.safe{background:rgba(45,226,176,.12)}
+          nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;border:1px solid var(--line);border-radius:22px;background:var(--panel);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:5px;gap:4px;box-shadow:0 14px 36px -10px rgba(0,0,0,.6)}
+          nav button{border-radius:16px;box-shadow:none;padding:12px 2px;background:none;color:var(--mute)}
+          nav button[aria-current="page"]{color:var(--amber);background:rgba(255,138,31,.14);box-shadow:inset 0 0 0 1px rgba(255,138,31,.35)}
+          #ov{background:radial-gradient(circle at 50% 38%,#ff4a3f 0,#a3140d 45%,#3a0504 100%)}
+          #ov::before,#ov::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:ping 1.6s ease-out infinite;top:calc(38% - 140px)}
+          #ov::after{animation-delay:.8s}
+          #ov>*{position:relative}
+          #ov .n{font-weight:700;text-shadow:0 0 40px rgba(255,255,255,.6)}
+          #ov button{border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+          @media (prefers-reduced-motion:reduce){#ov::before,#ov::after{animation:none;opacity:.3}}
+          </style>
+          </head>
+          <body>
+          <main>
+          <header><h1><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ff6a1a"/><polyline points="4,18 10,18 13,8 17,25 20,14 22,18 28,18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Black Box AI</h1><div class="rec" id="rec"><span class="dot"></span><span id="recT">Not recording</span></div></header>
+
+          <section class="view show" id="v-mon">
+            <div class="card">
+              <div class="hero"><i class="pulse"></i><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2de2b0"/><stop offset=".55" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ff4338"/></linearGradient></defs><circle class="trk" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="75 100"/><circle id="arc" class="arcc" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="0 100"/></svg><div class="rd"><b id="sG">0.00</b><span>G-force now</span></div></div>
+              <canvas id="cv" aria-label="Live G-force trace"></canvas>
+              <div class="grid">
+                <div class="stat"><b id="sP">0.0</b><span>Peak G, 10 s</span></div>
+                <div class="stat"><b id="sS">–</b><span>Speed km/h</span></div>
+                <div class="stat"><b id="sR">0</b><span>Rotation °/s</span></div>
+              </div>
+              <p class="note" id="sensNote">Sensors start when you turn monitoring on.</p>
+              <div class="row"><button id="tog" class="ok">Start monitoring</button><button id="sim" class="sec">Simulate accident</button></div>
+            </div>
+            <div class="card" id="lastCard" style="display:none"><h2>Last incident</h2><div id="lastBox"></div></div>
+          </section>
+
+          <section class="view" id="v-con">
+            <div class="card">
+              <h2 id="cfT">Add emergency contact</h2>
+              <label for="cn">Name</label><input id="cn" autocomplete="off">
+              <label for="cp">Phone number</label><input id="cp" type="tel" inputmode="tel" autocomplete="off">
+              <p class="note" id="cErr" role="alert"></p>
+              <div class="row"><button id="cs">Save contact</button><button id="cc" class="sec" style="display:none">Cancel edit</button></div>
+            </div>
+            <div class="card"><h2>Saved contacts</h2><div id="cl"></div></div>
+          </section>
+
+          <section class="view" id="v-his">
+            <div class="card">
+              <h2>Incident log</h2><div id="hl"></div>
+              <div class="row" style="margin-top:10px"><button id="cp2" class="sec">Copy as CSV</button><button id="cl2" class="sec">Clear log</button></div>
+              <p class="note" id="hNote"></p>
+            </div>
+          </section>
+
+          <section class="view" id="v-set">
+            <div class="card">
+              <h2>Settings</h2>
+              <label for="thr">Sensitivity: impact threshold <b id="thrV"></b> G</label>
+              <input id="thr" type="range" min="2.5" max="8" step="0.5">
+              <p class="note">Lower catches lighter impacts but may cause more false alarms.</p>
+              <label for="secs">Countdown before alert (seconds)</label>
+              <select id="secs"><option>10</option><option>20</option><option>30</option><option>45</option><option>60</option></select>
+              <label for="thm">Theme</label>
+              <select id="thm"><option value="auto">Match my phone</option><option value="light">Light</option><option value="dark">Dark</option></select>
+            </div>
+            <div class="card"><h2>About this demo</h2><p class="note">This web version detects impacts only while the page is open. The Android app (Capacitor) adds background monitoring and automatic SMS. Test with Simulate accident, never a real crash.</p></div>
+          </section>
+          </main>
+
+          <nav id="nav">
+            <button data-v="mon" aria-current="page">Monitor</button>
+            <button data-v="con">Contacts</button>
+            <button data-v="his">History</button>
+            <button data-v="set">Settings</button>
+          </nav>
+
+          <div id="ov" role="alertdialog" aria-live="assertive" aria-label="Are you OK?">
+            <h2>Impact detected. Are you OK?</h2>
+            <div class="n" id="ovN">30</div>
+            <p>An emergency message will be prepared when this reaches 0.</p>
+            <div><button id="safe">I’m safe</button><button id="now" class="sec">Send now</button></div>
+          </div>
+
+          <script>
+          (function(){
+          var $=function(i){return document.getElementById(i)};
+          var S={contacts:[],incidents:[],settings:{thr:4,secs:30,theme:"auto"}};
+          function load(){try{var r=localStorage.getItem("bbai");if(r){var o=JSON.parse(r);S.contacts=o.contacts||[];S.incidents=o.incidents||[];Object.assign(S.settings,o.settings||{})}}catch(e){}}
+          function save(){try{localStorage.setItem("bbai",JSON.stringify(S))}catch(e){}try{sync()}catch(e){}}
+          load();
+          var NB=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?Capacitor.Plugins.BlackBox:null;
+          function cfg(){return{contacts:S.contacts,thr:S.settings.thr,secs:S.settings.secs}}
+          function sync(){if(NB){try{NB.configure(cfg()).catch(function(){})}catch(e){}}}
+          function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+          /* tabs */
+          function show(v){["mon","con","his","set"].forEach(function(k){$("v-"+k).classList.toggle("show",k===v)});
+           document.querySelectorAll("#nav button").forEach(function(b){if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+           if(v==="his")renderHis();if(v==="con")renderCon()}
+          document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+
+          /* live data */
+          var on=false,g=0,rot=0,speed=null,pos=null,buf=[],speeds=[],active=false,lastTrig=0,gotMotion=false;
+          function now(){return Date.now()}
+          function onMotion(e){
+           var a=e.accelerationIncludingGravity;if(!a||a.x==null)return;gotMotion=true;
+           g=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z)/9.81;
+           var r=e.rotationRate;rot=r?Math.sqrt((r.alpha||0)*(r.alpha||0)+(r.beta||0)*(r.beta||0)+(r.gamma||0)*(r.gamma||0)):0;
+           push(g);
+           if(on&&!NB&&!active&&g>=S.settings.thr&&now()-lastTrig>5000){
+            var moving=speed==null||speed>=5;
+            if(moving||g>=S.settings.thr*1.6)trigger(g,false)}
+          }
+          function push(v){buf.push({t:now(),g:v});var c=now()-10000;while(buf.length&&buf[0].t<c)buf.shift()}
+          function onPos(p){pos={lat:p.coords.latitude,lon:p.coords.longitude};
+           speed=p.coords.speed!=null?p.coords.speed*3.6:null;
+           speeds.push({t:now(),s:speed||0});var c=now()-8000;while(speeds.length&&speeds[0].t<c)speeds.shift()}
+          var watchId=null;
+          function start(){
+           function go(){window.addEventListener("devicemotion",onMotion);on=true;ui();
+            if(navigator.geolocation){try{watchId=navigator.geolocation.watchPosition(onPos,function(){$("sensNote").textContent="Location is off, so speed and map link are unavailable. Allow location access to enable them."},{enableHighAccuracy:true})}catch(e){}}
+            setTimeout(function(){if(on&&!gotMotion)$("sensNote").textContent="No motion sensor found on this device. Use Simulate accident to test, or open this on a phone."},2500);
+            $("sensNote").textContent="Monitoring. Impacts above "+S.settings.thr+" G start the countdown."}
+           if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
+            DeviceMotionEvent.requestPermission().then(function(r){if(r==="granted")go();else $("sensNote").textContent="Motion access was denied. Allow it in your browser settings and try again."}).catch(function(){$("sensNote").textContent="Motion access failed. Try again."})
+           }else go()}
+          function stop(){if(NB){try{NB.stop()}catch(e){}}window.removeEventListener("devicemotion",onMotion);if(watchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);watchId=null;on=false;ui();$("sensNote").textContent="Monitoring is off."}
+          function ui(){$("tog").textContent=on?"Stop monitoring":"Start monitoring";$("tog").className=on?"red":"ok";
+           $("rec").classList.toggle("on",on);$("recT").textContent=on?"Recording":"Not recording"}
+          $("tog").onclick=function(){if(on){stop();return}if(NB){NB.start(cfg()).then(start).catch(function(){$("sensNote").textContent="Allow SMS, location and notification permissions, then tap Start again."})}else start()};
+          $("sim").onclick=function(){if(NB){NB.simulate(cfg()).catch(function(){$("sensNote").textContent="Allow SMS and location permissions to run the test."})}else trigger(6.2,true)};
+
+          /* chart */
+          var cv=$("cv"),cx=cv.getContext("2d");
+          function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+          function draw(){
+           var w=cv.clientWidth,h=cv.clientHeight,d=window.devicePixelRatio||1;
+           if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}
+           cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+           var max=Math.max(8,S.settings.thr+1.5);
+           function Y(v){return h-4-(v/max)*(h-12)}
+           cx.strokeStyle=css("--line");cx.lineWidth=1;
+           for(var i=1;i<max;i+=1){cx.beginPath();cx.moveTo(0,Y(i));cx.lineTo(w,Y(i));cx.stroke()}
+           cx.strokeStyle=css("--red");cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(0,Y(S.settings.thr));cx.lineTo(w,Y(S.settings.thr));cx.stroke();cx.setLineDash([]);
+           cx.fillStyle=css("--red");cx.font="12px sans-serif";cx.fillText("impact "+S.settings.thr+" G",6,Y(S.settings.thr)-4);
+           cx.strokeStyle=css("--trace");cx.lineWidth=2;cx.beginPath();var t0=now()-10000;
+           buf.forEach(function(p,i){var x=(p.t-t0)/10000*w,y=Y(Math.min(p.g,max));i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.shadowColor=css("--trace");cx.shadowBlur=12;cx.stroke();cx.shadowBlur=0;if(buf.length>1){var gr=cx.createLinearGradient(0,0,0,h);gr.addColorStop(0,css("--trace")+"66");gr.addColorStop(1,css("--trace")+"00");cx.lineTo((buf[buf.length-1].t-t0)/10000*w,h);cx.lineTo((buf[0].t-t0)/10000*w,h);cx.closePath();cx.fillStyle=gr;cx.fill()}
+           $("sG").textContent=g.toFixed(2);$("arc").setAttribute("stroke-dasharray",(Math.min(g/max,1)*75).toFixed(1)+" 100");var pk=0;buf.forEach(function(p){if(p.g>pk)pk=p.g});$("sP").textContent=pk.toFixed(1);$("sS").textContent=speed==null?"–":Math.round(speed);$("sR").textContent=Math.round(rot);
+           requestAnimationFrame(draw)}
+          setInterval(function(){if(!gotMotion||!on)push(on?g:1)},100);
+          draw();
+
+          /* countdown + alarm */
+          var timer=null,ac=null,beepT=null,pending=null;
+          function beep(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),gn=ac.createGain();o.type="square";o.frequency.value=880;gn.gain.value=.25;o.connect(gn);gn.connect(ac.destination);o.start();o.stop(ac.currentTime+.25)}catch(e){}
+           try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+          function trigger(peak,sim){
+           if(active)return;active=true;lastTrig=now();
+           var before=0;speeds.forEach(function(s){if(s.s>before)before=s.s});
+           if(sim&&before<1)before=54;
+           pending={time:now(),peak:peak,speed:Math.round(before),lat:pos?pos.lat:null,lon:pos?pos.lon:null,sim:!!sim,
+            trace:buf.filter(function(_,i){return i%3===0}).map(function(p){return +p.g.toFixed(2)})};
+           var left=S.settings.secs;$("ovN").textContent=left;$("ov").classList.add("show");beep();
+           beepT=setInterval(beep,700);
+           timer=setInterval(function(){left--;$("ovN").textContent=left;if(left<=0)finish("sent")},1000)}
+          function finish(status){
+           clearInterval(timer);clearInterval(beepT);$("ov").classList.remove("show");
+           try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
+           var inc=pending;inc.id=inc.time;inc.status=status;S.incidents.unshift(inc);save();active=false;pending=null;lastTrig=now();
+           showLast(inc);renderHis()}
+          $("safe").onclick=function(){if(NB)NB.cancel();else finish("safe")};
+          $("now").onclick=function(){finish("sent")};
+
+          /* message */
+          function msgFor(i){var t=new Date(i.time).toLocaleString();
+           var loc=i.lat!=null?"https://maps.google.com/?q="+i.lat+","+i.lon:"Location not available";
+           return "EMERGENCY: Black Box AI detected a possible accident"+(i.sim?" (TEST)":"")+".\nTime: "+t+"\nLocation: "+loc+"\nSpeed before impact: "+i.speed+" km/h\nImpact: "+i.peak.toFixed(1)+" G\nPlease call me or send help."}
+          function showLast(i){$("lastCard").style.display="block";var b=$("lastBox");
+           if(i.status==="safe"){b.innerHTML='<p><span class="tag safe">Marked safe</span> No alert was prepared. The event was saved to the log.</p>';return}
+           if(NB&&i.native){b.innerHTML='<p><span class="tag sent">Alert sent</span> '+(i.sim?"Test run. ":"")+'SMS sent automatically to '+S.contacts.length+' contact(s).</p><div class="msg">'+esc(msgFor(i))+'</div>';return}
+           var m=msgFor(i),h='<p><span class="tag sent">Alert ready</span> '+(i.sim?"Test run. ":"")+'</p><div class="msg">'+esc(m)+'</div>';
+           if(!S.contacts.length)h+='<p class="note">No contacts saved yet. Add one in Contacts to send this message.</p>';
+           S.contacts.forEach(function(c){h+='<a class="btn" href="sms:'+encodeURIComponent(c.phone)+'?body='+encodeURIComponent(m)+'">Send SMS to '+esc(c.name)+'</a>'});
+           h+='<p class="note">In the Android app this is sent automatically. In the browser, tap a button to open your messaging app.</p>';b.innerHTML=h}
+
+          /* contacts */
+          var editId=null;
+          function renderCon(){var h="";S.contacts.forEach(function(c){h+='<div class="item"><div><b>'+esc(c.name)+'</b><small>'+esc(c.phone)+'</small></div><div class="row"><button class="sec" data-e="'+c.id+'">Edit</button><button class="sec" data-d="'+c.id+'">Delete</button></div></div>'});
+           $("cl").innerHTML=h||'<p class="empty">No contacts yet. Add someone who should be told if you crash.</p>';
+           $("cl").querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){var c=S.contacts.filter(function(x){return x.id==b.dataset.e})[0];editId=c.id;$("cn").value=c.name;$("cp").value=c.phone;$("cfT").textContent="Edit contact";$("cs").textContent="Save changes";$("cc").style.display="block";$("cn").focus()}});
+           $("cl").querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){S.contacts=S.contacts.filter(function(x){return x.id!=b.dataset.d});save();renderCon()}})}
+          function resetForm(){editId=null;$("cn").value="";$("cp").value="";$("cErr").textContent="";$("cfT").textContent="Add emergency contact";$("cs").textContent="Save contact";$("cc").style.display="none"}
+          $("cc").onclick=resetForm;
+          $("cs").onclick=function(){var n=$("cn").value.trim(),p=$("cp").value.trim();
+           if(!n||!/^[+]?[0-9 ()-]{7,16}$/.test(p)){$("cErr").textContent="Enter a name and a valid phone number, for example +91 98765 43210.";return}
+           if(editId){S.contacts.forEach(function(c){if(c.id===editId){c.name=n;c.phone=p}})}else S.contacts.push({id:now(),name:n,phone:p});
+           save();resetForm();renderCon()};
+
+          /* history */
+          function renderHis(){var h="";S.incidents.forEach(function(i){
+           h+='<div class="item"><div><b>'+new Date(i.time).toLocaleString()+'</b><small>'+i.peak.toFixed(1)+' G · '+i.speed+' km/h · '+(i.lat!=null?i.lat.toFixed(4)+", "+i.lon.toFixed(4):"no location")+(i.sim?" · test":"")+'</small></div><span class="tag '+(i.status==="safe"?"safe":"sent")+'">'+(i.status==="safe"?"Safe":"Alert")+'</span></div>'});
+           $("hl").innerHTML=h||'<p class="empty">No incidents recorded. Use Simulate accident on the Monitor tab to try it.</p>'}
+          $("cp2").onclick=function(){var rows=["time,peak_g,speed_kmh,lat,lon,status,test"];
+           S.incidents.forEach(function(i){rows.push([new Date(i.time).toISOString(),i.peak.toFixed(2),i.speed,i.lat==null?"":i.lat,i.lon==null?"":i.lon,i.status,i.sim?"yes":"no"].join(","))});
+           var t=rows.join("\n");
+           (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("hNote").textContent="CSV copied. Paste it into a spreadsheet."},function(){$("hNote").textContent="Copy is blocked here. The Android app will export a CSV file."})};
+          $("cl2").onclick=function(){if($("cl2").dataset.s){S.incidents=[];save();renderHis();$("cl2").textContent="Clear log";delete $("cl2").dataset.s;return}
+           $("cl2").dataset.s=1;$("cl2").textContent="Tap again to confirm"};
+
+          /* settings */
+          function applyTheme(){var t=S.settings.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t)}
+          $("thr").value=S.settings.thr;$("thrV").textContent=S.settings.thr;
+          $("thr").oninput=function(){S.settings.thr=+$("thr").value;$("thrV").textContent=S.settings.thr;save()};
+          $("secs").value=S.settings.secs;$("secs").onchange=function(){S.settings.secs=+$("secs").value;save()};
+          $("thm").value=S.settings.theme;$("thm").onchange=function(){S.settings.theme=$("thm").value;applyTheme();save()};
+          applyTheme();
+          if(S.incidents.length)showLast(S.incidents[0]);
+          if(NB){
+           $("now").style.display="none";
+           function pull(){NB.getIncidents().then(function(r){var it=r.items||[];it.forEach(function(x){S.incidents.unshift(x)});if(it.length){save();renderHis();showLast(it[it.length-1])}if(r.running&&!on)start()}).catch(function(){})}
+           NB.addListener("tick",function(e){$("ovN").textContent=e.left;$("ov").classList.add("show")});
+           NB.addListener("result",function(){$("ov").classList.remove("show");pull()});
+           document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
+           pull();
+          }
+          renderCon();renderHis();
+          })();
+          </script>
+          </body>
+          </html>
+          EOF
       - run: npm install
       - run: npx cap add android
-      - name: Add permissions
+      - name: Add native code
         run: |
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+          D=android/app/src/main/java/com/blackbox/ai
+          mkdir -p $D
+          cat > $D/MainActivity.java <<'EOF'
+          package com.blackbox.ai;
+
+          import android.os.Build;
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(BlackBoxPlugin.class);
+                  super.onCreate(savedInstanceState);
+                  if (Build.VERSION.SDK_INT >= 27) {
+                      setShowWhenLocked(true);
+                      setTurnScreenOn(true);
+                  }
+              }
+          }
+          EOF
+          cat > $D/BlackBoxPlugin.java <<'EOF'
+          package com.blackbox.ai;
+
+          import android.Manifest;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.os.Build;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.JSArray;
+          import com.getcapacitor.JSObject;
+          import com.getcapacitor.PermissionState;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+          import com.getcapacitor.annotation.Permission;
+          import com.getcapacitor.annotation.PermissionCallback;
+
+          @CapacitorPlugin(
+              name = "BlackBox",
+              permissions = {
+                  @Permission(alias = "sms", strings = { Manifest.permission.SEND_SMS }),
+                  @Permission(alias = "loc", strings = { Manifest.permission.ACCESS_FINE_LOCATION })
+              }
+          )
+          public class BlackBoxPlugin extends Plugin {
+              static BlackBoxPlugin inst;
+              String pending = "start";
+
+              public void load() {
+                  inst = this;
+              }
+
+              static void emit(String name, JSObject data) {
+                  if (inst != null) inst.notifyListeners(name, data);
+              }
+
+              SharedPreferences prefs() {
+                  return getContext().getSharedPreferences("bb", 0);
+              }
+
+              void save(PluginCall c) {
+                  SharedPreferences.Editor e = prefs().edit();
+                  JSArray a = c.getArray("contacts");
+                  if (a != null) e.putString("contacts", a.toString());
+                  e.putFloat("thr", c.getFloat("thr", 4f));
+                  e.putInt("secs", c.getInt("secs", 30));
+                  e.apply();
+              }
+
+              boolean ok() {
+                  return getPermissionState("sms") == PermissionState.GRANTED
+                      && getPermissionState("loc") == PermissionState.GRANTED;
+              }
+
+              void go(PluginCall c, String action) {
+                  save(c);
+                  Context x = getContext();
+                  Intent i = new Intent(x, AccidentService.class).setAction(action);
+                  ContextCompat.startForegroundService(x, i);
+                  c.resolve();
+              }
+
+              void gate(PluginCall c) {
+                  if (ok()) go(c, pending);
+                  else requestPermissionForAliases(new String[] { "sms", "loc" }, c, "permsDone");
+              }
+
+              @PermissionCallback
+              private void permsDone(PluginCall c) {
+                  if (!ok()) {
+                      c.reject("Permission denied");
+                      return;
+                  }
+                  if (Build.VERSION.SDK_INT >= 33) {
+                      ActivityCompat.requestPermissions(getActivity(), new String[] { "android.permission.POST_NOTIFICATIONS" }, 77);
+                  }
+                  go(c, pending);
+              }
+
+              @PluginMethod
+              public void start(PluginCall c) {
+                  pending = "start";
+                  gate(c);
+              }
+
+              @PluginMethod
+              public void simulate(PluginCall c) {
+                  pending = "sim";
+                  gate(c);
+              }
+
+              @PluginMethod
+              public void stop(PluginCall c) {
+                  getContext().stopService(new Intent(getContext(), AccidentService.class));
+                  c.resolve();
+              }
+
+              @PluginMethod
+              public void configure(PluginCall c) {
+                  save(c);
+                  c.resolve();
+              }
+
+              @PluginMethod
+              public void cancel(PluginCall c) {
+                  Context x = getContext();
+                  x.startService(new Intent(x, AccidentService.class).setAction("safe"));
+                  c.resolve();
+              }
+
+              @PluginMethod
+              public void getIncidents(PluginCall c) {
+                  SharedPreferences p = prefs();
+                  JSObject r = new JSObject();
+                  try {
+                      r.put("items", new JSArray(p.getString("incidents", "[]")));
+                  } catch (Exception e) {
+                      r.put("items", new JSArray());
+                  }
+                  r.put("running", p.getBoolean("mon", false));
+                  p.edit().remove("incidents").apply();
+                  c.resolve(r);
+              }
+          }
+          EOF
+          cat > $D/AccidentService.java <<'EOF'
+          package com.blackbox.ai;
+
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.app.Service;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.content.pm.ServiceInfo;
+          import android.hardware.Sensor;
+          import android.hardware.SensorEvent;
+          import android.hardware.SensorEventListener;
+          import android.hardware.SensorManager;
+          import android.location.Location;
+          import android.location.LocationListener;
+          import android.location.LocationManager;
+          import android.media.AudioAttributes;
+          import android.media.Ringtone;
+          import android.media.RingtoneManager;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.os.Handler;
+          import android.os.IBinder;
+          import android.os.Looper;
+          import android.os.PowerManager;
+          import android.os.Vibrator;
+          import android.telephony.SmsManager;
+          import androidx.core.app.NotificationCompat;
+          import com.getcapacitor.JSObject;
+          import java.text.SimpleDateFormat;
+          import java.util.ArrayDeque;
+          import java.util.Date;
+          import java.util.Locale;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          public class AccidentService extends Service implements SensorEventListener, LocationListener {
+              SharedPreferences p;
+              NotificationManager nm;
+              SensorManager sm;
+              LocationManager lm;
+              PowerManager.WakeLock wl;
+              Handler h = new Handler(Looper.getMainLooper());
+              Ringtone rt;
+              Vibrator vib;
+              ArrayDeque<double[]> hist = new ArrayDeque<>();
+              boolean monitoring = false, counting = false, sim = false;
+              int left, speedBefore;
+              float peak, speed = -1f;
+              double lat = Double.NaN, lon = Double.NaN;
+              long lastTrig = 0, incTime = 0;
+
+              public IBinder onBind(Intent i) {
+                  return null;
+              }
+
+              public void onCreate() {
+                  super.onCreate();
+                  p = getSharedPreferences("bb", 0);
+                  nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                  if (Build.VERSION.SDK_INT >= 26) {
+                      nm.createNotificationChannel(new NotificationChannel("mon", "Monitoring", NotificationManager.IMPORTANCE_LOW));
+                      NotificationChannel c = new NotificationChannel("alert", "Accident alert", NotificationManager.IMPORTANCE_HIGH);
+                      c.setSound(null, null);
+                      nm.createNotificationChannel(c);
+                  }
+              }
+
+              PendingIntent open() {
+                  Intent i = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                  return PendingIntent.getActivity(this, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+              }
+
+              Notification monNote() {
+                  return new NotificationCompat.Builder(this, "mon")
+                      .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                      .setContentTitle("Black Box AI is monitoring")
+                      .setContentText("Watching for impacts")
+                      .setOngoing(true)
+                      .setContentIntent(open())
+                      .build();
+              }
+
+              public int onStartCommand(Intent i, int flags, int id) {
+                  Notification n = monNote();
+                  if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+                  else startForeground(1, n);
+                  String a = (i == null || i.getAction() == null) ? "start" : i.getAction();
+                  if (i == null && !p.getBoolean("mon", false)) {
+                      stopSelf();
+                      return START_NOT_STICKY;
+                  }
+                  if (a.equals("safe")) {
+                      if (counting) finish("safe");
+                  } else if (a.equals("sim")) {
+                      trigger(6.2f, true);
+                  } else {
+                      beginMonitoring();
+                  }
+                  return START_STICKY;
+              }
+
+              void beginMonitoring() {
+                  if (monitoring) return;
+                  monitoring = true;
+                  p.edit().putBoolean("mon", true).apply();
+                  PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+                  wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "bb:mon");
+                  wl.acquire();
+                  sm = (SensorManager) getSystemService(SENSOR_SERVICE);
+                  sm.registerListener(this, sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), SensorManager.SENSOR_DELAY_GAME);
+                  try {
+                      lm = (LocationManager) getSystemService(LOCATION_SERVICE);
+                      lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, this);
+                  } catch (Exception e) {
+                  }
+              }
+
+              public void onDestroy() {
+                  monitoring = false;
+                  p.edit().putBoolean("mon", false).apply();
+                  try {
+                      if (sm != null) sm.unregisterListener(this);
+                      if (lm != null) lm.removeUpdates(this);
+                      if (wl != null && wl.isHeld()) wl.release();
+                  } catch (Exception e) {
+                  }
+                  h.removeCallbacksAndMessages(null);
+                  alarm(false);
+                  nm.cancel(2);
+                  super.onDestroy();
+              }
+
+              public void onSensorChanged(SensorEvent e) {
+                  if (counting) return;
+                  float g = (float) Math.sqrt(e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2]) / 9.81f;
+                  float thr = p.getFloat("thr", 4f);
+                  long now = System.currentTimeMillis();
+                  if (g >= thr && now - lastTrig > 5000) {
+                      boolean moving = speed < 0 || speed >= 5;
+                      if (moving || g >= thr * 1.6f) trigger(g, false);
+                  }
+              }
+
+              public void onAccuracyChanged(Sensor s, int a) {
+              }
+
+              public void onLocationChanged(Location l) {
+                  lat = l.getLatitude();
+                  lon = l.getLongitude();
+                  speed = l.hasSpeed() ? l.getSpeed() * 3.6f : 0f;
+                  long n = System.currentTimeMillis();
+                  hist.add(new double[] { n, speed });
+                  while (!hist.isEmpty() && n - hist.peekFirst()[0] > 8000) hist.removeFirst();
+              }
+
+              public void onStatusChanged(String s, int i, Bundle b) {
+              }
+
+              public void onProviderEnabled(String s) {
+              }
+
+              public void onProviderDisabled(String s) {
+              }
+
+              void trigger(float pk, boolean s) {
+                  if (counting) return;
+                  counting = true;
+                  sim = s;
+                  peak = pk;
+                  incTime = System.currentTimeMillis();
+                  lastTrig = incTime;
+                  double mx = 0;
+                  for (double[] e : hist) if (e[1] > mx) mx = e[1];
+                  speedBefore = (int) Math.round(mx);
+                  if (s && speedBefore < 1) speedBefore = 54;
+                  left = p.getInt("secs", 30);
+                  alarm(true);
+                  tick();
+              }
+
+              void tick() {
+                  if (!counting) return;
+                  Intent sf = new Intent(this, AccidentService.class).setAction("safe");
+                  PendingIntent safe = PendingIntent.getService(this, 1, sf, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+                  Notification n = new NotificationCompat.Builder(this, "alert")
+                      .setSmallIcon(android.R.drawable.ic_dialog_alert)
+                      .setContentTitle("Impact detected. Are you OK?")
+                      .setContentText("Emergency SMS in " + left + " s")
+                      .setPriority(NotificationCompat.PRIORITY_MAX)
+                      .setCategory(NotificationCompat.CATEGORY_ALARM)
+                      .setOngoing(true)
+                      .setFullScreenIntent(open(), true)
+                      .setContentIntent(open())
+                      .addAction(0, "I'm safe", safe)
+                      .build();
+                  nm.notify(2, n);
+                  JSObject d = new JSObject();
+                  d.put("left", left);
+                  BlackBoxPlugin.emit("tick", d);
+                  if (left <= 0) {
+                      finish("sent");
+                      return;
+                  }
+                  left--;
+                  h.postDelayed(new Runnable() {
+                      public void run() {
+                          tick();
+                      }
+                  }, 1000);
+              }
+
+              void alarm(boolean on) {
+                  try {
+                      if (on) {
+                          Uri u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+                          if (u == null) u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
+                          rt = RingtoneManager.getRingtone(this, u);
+                          rt.setAudioAttributes(new AudioAttributes.Builder()
+                              .setUsage(AudioAttributes.USAGE_ALARM)
+                              .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                              .build());
+                          if (Build.VERSION.SDK_INT >= 28) rt.setLooping(true);
+                          rt.play();
+                          vib = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+                          vib.vibrate(new long[] { 0, 600, 400 }, 0);
+                      } else {
+                          if (rt != null) rt.stop();
+                          if (vib != null) vib.cancel();
+                      }
+                  } catch (Exception e) {
+                  }
+              }
+
+              void finish(String status) {
+                  if (!counting) return;
+                  counting = false;
+                  h.removeCallbacksAndMessages(null);
+                  alarm(false);
+                  nm.cancel(2);
+                  JSONObject o = new JSONObject();
+                  try {
+                      Object la = Double.isNaN(lat) ? JSONObject.NULL : (Object) Double.valueOf(lat);
+                      Object lo = Double.isNaN(lon) ? JSONObject.NULL : (Object) Double.valueOf(lon);
+                      o.put("id", incTime);
+                      o.put("time", incTime);
+                      o.put("peak", (double) peak);
+                      o.put("speed", speedBefore);
+                      o.put("lat", la);
+                      o.put("lon", lo);
+                      o.put("sim", sim);
+                      o.put("status", status);
+                      o.put("native", true);
+                      JSONArray a;
+                      try {
+                          a = new JSONArray(p.getString("incidents", "[]"));
+                      } catch (Exception e) {
+                          a = new JSONArray();
+                      }
+                      a.put(o);
+                      p.edit().putString("incidents", a.toString()).apply();
+                      if (status.equals("sent")) sendSms(o);
+                      JSObject d = new JSObject();
+                      d.put("status", status);
+                      BlackBoxPlugin.emit("result", d);
+                  } catch (Exception e) {
+                  }
+                  lastTrig = System.currentTimeMillis();
+                  if (!monitoring) stopSelf();
+              }
+
+              void sendSms(JSONObject o) {
+                  try {
+                      JSONArray c = new JSONArray(p.getString("contacts", "[]"));
+                      String loc = o.isNull("lat") ? "Location not available" : "https://maps.google.com/?q=" + o.getDouble("lat") + "," + o.getDouble("lon");
+                      String when = new SimpleDateFormat("dd MMM yyyy HH:mm:ss", Locale.getDefault()).format(new Date(o.getLong("time")));
+                      String m = "EMERGENCY: Black Box AI detected a possible accident" + (sim ? " (TEST)" : "") + ".\nTime: " + when
+                          + "\nLocation: " + loc + "\nSpeed before impact: " + speedBefore + " km/h\nImpact: "
+                          + String.format(Locale.US, "%.1f", peak) + " G\nPlease call me or send help.";
+                      SmsManager s = Build.VERSION.SDK_INT >= 31 ? getSystemService(SmsManager.class) : SmsManager.getDefault();
+                      for (int i = 0; i < c.length(); i++) {
+                          try {
+                              String ph = c.getJSONObject(i).getString("phone");
+                              s.sendMultipartTextMessage(ph, null, s.divideMessage(m), null, null);
+                          } catch (Exception e) {
+                          }
+                      }
+                  } catch (Exception e) {
+                  }
+              }
+          }
+          EOF
+      - name: Add permissions and service
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.SEND_SMS" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />\n</manifest>#' $M
+          sed -i 's#</application>#    <service android:name=".AccidentService" android:exported="false" android:foregroundServiceType="location" />\n    </application>#' $M
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
